@@ -444,3 +444,39 @@ body{background:#fdfbf6 var(--paper) center top / max(120vw,1500px) auto repeat-
 @media(min-width:1130px){
  .material-block.pledge .resources{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* School header and program credits */
+.hero .intro h1{margin-top:0}
+.top nav{white-space:nowrap}
+.top .guide{white-space:nowrap}
+.bottom .copyright span{white-space:nowrap}
+.bottom .source{text-wrap:pretty}
+@media(min-width:751px){
+ .top{column-gap:clamp(16px,2vw,32px)}
+ .bottom .source{margin-top:0;flex:0 1 auto}
+ .bottom .copyright{flex-shrink:0}
+}
+@media(min-width:751px) and (max-width:1280px){
+ .top{grid-template-columns:auto 1fr auto;column-gap:12px}
+ .top nav{gap:clamp(14px,2.45vw,28px)}
+}
+@media(min-width:751px) and (max-width:1020px){
+ .bottom .copyright span{display:block}
+ .bottom{font-size:.88rem}
+}
+@media(max-width:545px), (min-width:751px) and (max-width:835px){
+ .top .brand{line-height:1.3}
+ .top .brand b{display:block}
+}
+@media(max-width:750px){
+ .bottom .copyright{font-size:.875rem}
+ .bottom .source{line-height:1.7;text-wrap:balance}
+}
+@media(max-width:490px){
+ .bottom .copyright span{display:block}
+}
+@media(max-width:350px){
+ .top .brand{font-size:.91rem;gap:4px}
+ .top .guide{padding-inline:6px}
+ .top .guide svg{display:none}
+}
