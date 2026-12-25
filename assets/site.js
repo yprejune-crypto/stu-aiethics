@@ -550,7 +550,7 @@ function courseCards(){
  <span class="look">${ic(i>0?'book':'file',17)}${i>0?'수업 자세히 보기':'자료 업로드 예정'}</span></div></a>`).join('')}</div></section>`;
 }
 function localnav(i){
- return `<div class="chapters"><nav class="wrap" aria-label="차시 선택">${lessons.map((l,j)=>`<a href="#${l.id}"${l.shortTitle?' title="'+l.title+'"':''} ${i===j?'aria-current="page"':''}><small>${chapters[j]}<span> · </span><b>${l.num}</b></small>${({opening:'사유',pledge:'AI윤리 선언'})[l.id]||l.shortTitle||l.title}</a>`).join('')}</nav></div>`;
+ return `<div class="chapters"><nav class="wrap" aria-label="차시 선택">${lessons.map((l,j)=>`<a href="#${l.id}"${l.shortTitle?' title="'+l.title+'"':''} ${i===j?'aria-current="page"':''}><small>${chapters[j]}<span> · </span><b>${l.num}</b></small>${({opening:'책 읽고 <span style="white-space:nowrap">질문 나누기</span>',pledge:'AI윤리 선언'})[l.id]||l.shortTitle||l.title}</a>`).join('')}</nav></div>`;
 }
 function introLesson(i){
  const x=lessons[i],c=courseInfo.find(c=>c.id===i);
