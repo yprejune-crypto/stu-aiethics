@@ -221,7 +221,7 @@ function commonLibrary(){
  <div class="file-strip"><div><h3>이수증 양식</h3><small>HWPX</small></div><div class="actions">${driveOpen('certificate')}${peek('certificate',1,'미리보기','btn outline')}${get('certificate','primary','양식 받기')}</div></div>
  </div></section>`;
 }
-// Serve the unmodified HD file in two parts and share one object URL across playback and download.
+// Keep the original Full HD download byte-for-byte identical to the Drive master.
 let filmRequest,filmURL;
 function loadFilm(){
  if(filmRequest)return filmRequest;
@@ -249,25 +249,71 @@ async function downloadFilm(btn){
   a.download='(최종)AI윤리교실_오프닝_및_수업안내영상.mp4';
   document.body.appendChild(a);a.click();a.remove();
   btn.innerHTML=label;
- }catch{btn.textContent='다시 내려받기'}
+ }catch{
+  const fallback=document.createElement('a');
+  fallback.href='assets/intro.mp4';
+  fallback.download='AI윤리교실_수업안내영상.mp4';
+  document.body.appendChild(fallback);fallback.click();fallback.remove();
+  btn.innerHTML=label;
+ }
  finally{btn.disabled=false}
 }
+// Playback uses ordinary, seekable media files. The original two parts are
+// only used for an explicit download of the unmodified classroom master.
 function initCinema(){
- const layer=document.getElementById('cinema'),video=layer.querySelector('video'),close=layer.querySelector('[data-exit]'),msg=layer.querySelector('.movie-error');
- const status=layer.querySelector('.movie-status');
- let from=null,entered=false,iosAttempt=false,playID=0;
+ const layer=document.getElementById('cinema');
+ const video=layer.querySelector('video'),close=layer.querySelector('[data-exit]');
+ const msg=layer.querySelector('.movie-error'),status=layer.querySelector('.movie-status');
+ const formats=[
+  {src:'assets/intro.mp4',type:'video/mp4; codecs="avc1.640028, mp4a.40.2"'},
+  {src:'assets/intro.webm',type:'video/webm; codecs="vp9, opus"'}
+ ];
+ const backup='<a target="_blank" rel="noopener noreferrer" href="'+driveFiles.film+'">구글 드라이브에서 보기 ↗</a>'+
+  '<a href="assets/intro.mp4" download="AI윤리교실_수업안내영상.mp4">MP4 받기</a>';
+ const css=document.createElement('style');
+ css.textContent=`
+ #cinema .movie-error,#cinema .movie-status{
+  background:rgba(18,33,32,.95);border:1px solid #ffffff3b;border-radius:16px;
+  max-width:min(94vw,36rem);padding:1.2rem 1.4rem;line-height:1.55;font-size:1rem;
+  max-height:calc(100dvh - 7rem);overflow:auto;box-shadow:0 8px 22px #0003;
+ }
+ #cinema .movie-status{pointer-events:none;font-size:.95rem}
+ #cinema .film-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.95rem}
+ #cinema .film-choices>*{font:inherit;font-size:.94rem;margin:0;padding:.62rem .9rem;
+  border-radius:9px;border:1px solid #ffffff66;text-decoration:none}
+ #cinema .film-choices button{color:#103936;background:#f8f5ec;font-weight:700}
+ #cinema .film-choices a:hover{background:#ffffff26}
+ `;
+ document.head.appendChild(css);
+ let origin=null,entered=false,iosAttempt=false,seq=0,attempt=0,sources=[],pos=0,clock=0;
+ const chromeParts=['header','main','footer'].map(k=>document.querySelector(k));
+ const isOpen=()=>!layer.hidden;
+ function clearMessage(){
+  clearTimeout(clock);msg.hidden=true;status.hidden=true;
+  if(msg.contains(document.activeElement))close.focus({preventScroll:true});
+ }
+ function show(message,label,action){
+  clearMessage();
+  msg.innerHTML='<span>'+message+'</span><div class="film-choices"><button type="button" data-video-action="'+action+'">'+label+'</button>'+backup+'</div>';
+  msg.hidden=false;
+ }
+ function loading(){
+  clearMessage();status.hidden=false;
+  clock=setTimeout(()=>{
+   if(isOpen()&&!status.hidden)show('영상 로딩이 길어지고 있어요.','다시 재생','retry');
+  },10000);
+ }
  function finish(){
-  if(layer.hidden)return;
-  layer.hidden=true;playID++;status.hidden=true;
-  video.pause();
+  if(!isOpen())return;
+  seq++;attempt++;entered=false;iosAttempt=false;
+  layer.hidden=true;clearMessage();
+  video.pause();video.removeAttribute('src');video.load();
   if(document.fullscreenElement===layer)document.exitFullscreen().catch(()=>{});
   else if(document.webkitFullscreenElement===layer)document.webkitExitFullscreen?.();
   if(video.webkitDisplayingFullscreen)video.webkitExitFullscreen?.();
-  if(video.readyState>=1)video.currentTime=0;
   document.body.classList.remove('frozen');
-  [document.querySelector('header'),document.querySelector('main'),document.querySelector('footer')].forEach(e=>e.inert=false);
-  if(from?.isConnected)from.focus({preventScroll:true});
-  entered=false;iosAttempt=false;
+  chromeParts.forEach(el=>el.inert=false);
+  if(origin?.isConnected)origin.focus({preventScroll:true});
  }
  function change(){
   const full=document.fullscreenElement||document.webkitFullscreenElement;
@@ -275,52 +321,85 @@ function initCinema(){
   if(entered&&!full)finish();
  }
  function iosFull(){
-  if(layer.hidden||!iosAttempt||video.readyState<1)return;
+  if(!isOpen()||!iosAttempt||video.readyState<1)return;
   try{video.webkitEnterFullscreen();iosAttempt=false}catch{}
  }
- function fail(){if(!layer.hidden){status.hidden=true;msg.hidden=false}}
- async function play(fromButton){
-  const id=++playID;
-  status.hidden=!!filmURL;
-  from=fromButton;layer.setAttribute('aria-label','AI 윤리 교실 수업 안내 영상');layer.hidden=false;entered=false;msg.hidden=true;
+ function failure(token){
+  if(!isOpen()||token!==attempt)return;
+  attempt++;
+  if(++pos<sources.length){startSource();return}
+  show('영상을 불러오지 못했어요. 다시 재생하거나 드라이브에서 열어 주세요.','다시 재생','retry');
+ }
+ function startSource(resume=false){
+  const token=++attempt;
+  loading();
+  if(!resume){
+   video.src=sources[pos].src;
+   video.load();
+  }
+  function rejected(err){
+   if(!isOpen()||token!==attempt)return;
+   if(err.name==='NotAllowedError'){
+    show('재생 버튼을 한 번 더 눌러 주세요.','영상 재생','resume');
+   }else if(err.name==='AbortError'&&!video.error){
+    clearMessage();
+   }else failure(token);
+  }
+  try{
+   // Start directly in the click event so restrictive autoplay settings work.
+   const task=video.play();
+   if(task)task.catch(rejected);
+  }catch(err){rejected(err)}
+ }
+ function begin(){
+  pos=0;
+  sources=video.canPlayType(formats[0].type)||!video.canPlayType(formats[1].type)?
+   formats.slice():formats.slice().reverse();
+  startSource();
+ }
+ function play(button){
+  if(isOpen())return;
+  const id=++seq;
+  origin=button;entered=false;iosAttempt=false;
+  layer.setAttribute('aria-label','AI 윤리 교실 수업 안내 영상');layer.hidden=false;
   document.body.classList.add('frozen');
-  [document.querySelector('header'),document.querySelector('main'),document.querySelector('footer')].forEach(e=>e.inert=true);
+  chromeParts.forEach(el=>el.inert=true);
   close.focus({preventScroll:true});
+  begin();
   const full=layer.requestFullscreen||layer.webkitRequestFullscreen;
   if(full){
-   try{const r=full.call(layer);r?.catch(()=>{});}catch{}
+   try{
+    const result=full.call(layer);
+    result?.catch(()=>{if(id===seq&&video.webkitEnterFullscreen){iosAttempt=true;iosFull()}});
+   }catch{}
   }else if(video.webkitEnterFullscreen){iosAttempt=true;iosFull()}
-  try{
-   const url=filmURL||await loadFilm();
-   if(id!==playID||layer.hidden)return;
-   status.hidden=true;
-   if(video.getAttribute('src')!==url||video.error){video.src=url;video.load()}
-   if(video.readyState>=1)video.currentTime=0;
-   await video.play();
-  }catch(e){
-   if(id===playID&&e.name!=='NotAllowedError'&&e.name!=='AbortError')fail();
-  }
  }
  document.addEventListener('click',event=>{
   const trigger=event.target.closest('[data-film]'),download=event.target.closest('[data-film-download]');
   if(trigger)play(trigger);
   if(download)downloadFilm(download);
  });
- document.addEventListener('pointerdown',event=>{
-  if(event.target.closest('[data-film],[data-film-download]'))loadFilm().catch(()=>{});
+ msg.addEventListener('click',e=>{
+  const action=e.target.closest('[data-video-action]')?.dataset.videoAction;
+  if(action==='resume')startSource(true);
+  if(action==='retry')begin();
  });
  close.addEventListener('click',finish);
  document.addEventListener('fullscreenchange',change);
  document.addEventListener('webkitfullscreenchange',change);
  video.addEventListener('loadedmetadata',iosFull);
  video.addEventListener('webkitendfullscreen',finish);
- video.addEventListener('error',fail);
+ video.addEventListener('error',()=>{if(video.error&&pos<sources.length)failure(attempt)});
+ video.addEventListener('playing',()=>{if(isOpen())clearMessage()});
+ video.addEventListener('waiting',()=>{if(isOpen()&&!video.paused&&msg.hidden)loading()});
+ video.addEventListener('pause',()=>{if(isOpen()&&!video.error&&msg.hidden)clearMessage()});
  video.addEventListener('ended',finish);
  window.addEventListener('hashchange',finish);
  window.addEventListener('pagehide',finish);
- document.addEventListener('keydown',e=>{if(!layer.hidden&&e.key==='Escape')finish()});
+ document.addEventListener('keydown',e=>{if(isOpen()&&e.key==='Escape')finish()});
 }
 initCinema();
+
 
 // Keep the original animated activity aligned with its frame at every zoom level.
 const shapeObserver=new ResizeObserver(entries=>entries.forEach(({target})=>positionScene(target)));
