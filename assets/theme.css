@@ -480,3 +480,34 @@ body{background:#fdfbf6 var(--paper) center top / max(120vw,1500px) auto repeat-
  .top .guide{padding-inline:6px}
  .top .guide svg{display:none}
 }
+
+/* First lesson and its one-page student worksheet */
+.flow-time{display:inline-block;font-size:.87rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px}
+.columns section>.follow-up{border-top:1px solid var(--line);padding-top:20px;margin-top:28px;font-size:1rem;line-height:1.8}
+.follow-up strong{display:block;color:var(--pine);margin-bottom:5px}
+.opening-sheet{border-block:1px solid var(--line);padding:23px 0;margin-top:24px}
+.opening-sheet p,.sheet-info p,.sheet-info small{color:var(--muted);font-size:.93rem}
+.opening-sheet .sheet-actions{margin-top:14px}
+.sheet-actions .btn{padding-inline:13px;gap:7px}
+.opening-row{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fffefbdf;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:25px 0}
+.sheet-info{display:flex;align-items:center;gap:22px}
+.sheet-info .eyebrow{margin:0 0 5px}
+.sheet-info p{margin:5px 0}
+.sheet-info small{font-size:.84rem;letter-spacing:0}
+.sheet-thumb{flex:none;background:white;padding:0;box-shadow:0 2px 9px #473b291a;border:1px solid var(--line);border-radius:3px;overflow:hidden;cursor:zoom-in}
+.sheet-thumb:hover{border-color:var(--pine)}
+.sheet-thumb img{display:block;object-fit:contain}
+.sheet-links{display:flex;flex-direction:column;align-items:flex-end;gap:14px;flex:none}
+.sheet-links .textlink{font-size:.91rem}
+@media(max-width:800px){
+ .opening-row{padding:18px;flex-direction:column;align-items:stretch;gap:15px}
+ .sheet-info{gap:15px}
+ .sheet-info .eyebrow,.sheet-info small{font-size:.81rem}
+ .sheet-info h3{font-size:1.09rem}
+ .sheet-info p{font-size:.87rem}
+ .sheet-thumb img{width:72px;height:102px}
+ .sheet-links{align-items:flex-start}
+ .sheet-actions{width:100%}
+ .sheet-actions .btn{flex:1;padding-inline:8px}
+}
+@media print{.sheet-links,.sheet-thumb{display:none}}
