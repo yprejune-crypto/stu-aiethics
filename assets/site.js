@@ -529,7 +529,6 @@ function header(){
  ${peek('guide',1,ic('file',18)+'학교 활용 안내서','btn outline guide')}</div>`;
  $('#foot').innerHTML=`<div class="wrap bottom">
  <div class="copyright">© 2026 서울특별시교육청 창의미래교육과 <span lang="en">All rights reserved.</span></div>
- <div class="source">본 자료는 2026 서울특별시교육청 학생 AI윤리캠프에서 활용한 자료로,<br>박형빈 교수(서울교육대학교 윤리교육과)의<br>『질문으로 답을 찾는 인공지능 시대 인간 수업』을 바탕으로 구성했습니다.</div>
  </div>`;
 }
 function home(){return `<section class="hero"><div class="wrap">
