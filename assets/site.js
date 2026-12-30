@@ -518,11 +518,11 @@ function pictureAttribute(url) {
  return (Object.hasOwn(packedSlides,url)?'data-packed':'src')+'="'+url+'"';
 }
 
-const src=(k,n=1)=>k==='guide'?'assets/guide-1.jpg?v=11':materials[k].ext==='png'?docs(k):'assets/'+(materials[k].ext==='hwpx'?k+'1.png':k+'-'+(materials[k].count>=10?String(n).padStart(2,'0'):n)+'.jpg');
+const src=(k,n=1)=>k==='guide'?'assets/guide-1.jpg?v=12':materials[k].ext==='png'?docs(k):'assets/'+(materials[k].ext==='hwpx'?k+'1.png':k+'-'+(materials[k].count>=10?String(n).padStart(2,'0'):n)+'.jpg');
 const driveOpen=(k,label=k==='panel'?'드라이브 원본(A4)':'드라이브에서 열기')=>driveFiles[k]?`<a class="drive-open" href="${driveFiles[k]}" rel="noopener noreferrer" target="_blank" aria-label="${k==='film'?'수업 안내 영상':materials[k].title} 드라이브에서 열기 (새 창)">${label}</a>`:'';
 const folder=(k,label='자료 폴더')=>`<a class="btn outline folder" target="_blank" rel="noopener noreferrer" href="${driveFolders[k]}" aria-label="${({question:'질문 탐험',trial:'AI딜레마 서당법정',pledge:'우리의 AI윤리 선언',common:'공통 자료',opening:'1차시',all:'전체 자료'})[k]||''} 구글 드라이브 폴더 열기 (새 창)">${ic('folder',18)}${label}</a>`;
 const kit=c=>`<button type="button" class="btn primary" data-lesson-kit="${['question','trial','pledge'][c.id-1]}" aria-live="polite">${ic('down')}자료 ${c.materials.length}종 받기 <small>ZIP</small></button>`;
-const docs=k=>'docs/'+k+'.'+materials[k].ext+(k==='guide'?'?v=11':'');
+const docs=k=>'docs/'+k+'.'+materials[k].ext+(k==='guide'?'?v=12':'');
 const get=(k,cls='outline',label='다운로드')=>`<a class="btn ${cls}" href="${docs(k)}" download="${k==='firstQuestion'?'AI윤리서당_1차시_인간다움을_묻다':k==='certificate'?'AI윤리교육':k==='guide'?'AI윤리서당':courseInfo[2].materials.includes(k)?'우리의_AI윤리선언':courseInfo[1].materials.includes(k)?'AI딜레마_서당법정':'질문탐험'}_${materials[k].title.replaceAll(' ','_')}${k==='panel'?'_A3':''}.${materials[k].ext}" aria-label="${materials[k].title}${k==='panel'?' A3':''} 다운로드">${ic('down',17)}${k==='panel'?'A3 받기':label}</a>`;
 const peek=(k,n,txt,c='chip')=>`<button class="${c}" data-preview="${k}" data-page="${n}" type="button">${txt}</button>`;
 const main=$('#main'), modal=$('#viewer');
