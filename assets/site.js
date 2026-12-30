@@ -41,13 +41,13 @@ const lessons=[
    ['짝과 함께 ‘우리의 질문’ 만들기',12,'서로의 질문에 답하고 “왜 그렇게 생각해?”라고 한 번 더 물어봅니다. 짝의 생각과 까닭을 적고, 함께 더 알아보고 싶은 점을 ‘우리의 질문’으로 만들어 학급에 소개합니다.']
   ],
   need:'책·기사·뉴스·영상 등에서 고른 자료 한 가지, 학생 1인당 배움첩 1장, 필기구',
-  product:'‘나의 질문’과 짝과 함께 만든 ‘우리의 질문’',next:'question',nextLabel:'2~3차시(가) 질문 탐험'},
+  product:'‘나의 질문’과 내 생각, 짝과 함께 만든 ‘우리의 질문’',next:'question',nextLabel:'2~3차시(가) 질문 탐험'},
  {id:'question',num:'2~3차시(가)',phase:'서책·시비',title:'인간다움의 숨겨진 비밀을 찾는 질문 탐험',shortTitle:'질문 탐험',tag:'에피소드 7',intro:'인간석에 앉아 묻고 답하며 천 년 뒤에 남길 질문을 만듭니다.'},
  {id:'trial',num:'2~3차시(나)',phase:'서책·시비',title:'AI딜레마 서당법정',tag:'에피소드 9',intro:'인물의 입장에서 토의하고 책임 저울과 판결문을 완성합니다.',q:'AI의 답을 믿고 잘못된 정보를 발표했다면 누구의 책임일까요?',text:'우민이는 언제나 자기 편을 들어 주는 AI 닉스의 말을 믿고 발표를 준비했습니다. 서당 법정에서 우민이와 닉스, 주변 사람들의 이야기를 듣고 어떤 책임을 나눠야 할지 판단합니다.',list:[['상황 살피기','에피소드 9를 읽고 처음 생각을 책임 저울에 표시합니다.'],['입장 나누기','같은 역할을 맡은 친구끼리 모여 인물이 한 일과 그렇게 한 까닭을 정리합니다.'],['서당 법정 열기','원래 모둠으로 돌아와 인물의 입장에서 서로 묻고 답합니다.'],['판단 다지기','판결문에 앞으로 확인할 행동과 판단의 기준이 될 질문을 남기고, 책임 저울을 다시 살펴봅니다.']],need:'상황 강독본, 역할 카드, 문답 쪽지, 책임 저울, 판결문, 색 스티커 또는 색펜, 족자 또는 A3 용지, 풀',product:'모둠의 책임 저울과 판결문',next:'pledge',nextLabel:'4차시 우리의 AI윤리 선언'},
  {id:'pledge',num:'4차시',phase:'선언',title:'생각을 모아 약속으로 우리의 AI윤리 선언',shortTitle:'우리의 AI윤리 선언',tag:'디지털 시민성 실천',intro:'모둠의 실천 약속은 병풍에, 내가 지킬 한 문장은 책갈피에 담습니다.',q:'인공지능과 함께 살아가기 위해 어떤 가치를 지키고, 어떻게 실천해야 할까요?',text:'질문 탐험에서 만든 질문이나 서당 법정의 판결문을 다시 펼칩니다. 그때 중요하게 여긴 가치를 찾아 학교와 집에서 지킬 행동으로 바꿔 봅니다.',list:[['서당 문 열기 · 2분','탐구 질문을 읽고 오늘 완성할 모둠 병풍과 개인 책갈피를 살펴봅니다.'],['배움을 되새기다 · 8분','지난 시간에 내린 판단과 그 까닭을 떠올려 가치 서첩에서 남기고 싶은 가치를 고릅니다.'],['지혜를 삶에 비추다 · 10분','모둠별로 이야기 두루마리 한 편을 읽고, 어떤 가치를 왜 먼저 지켜야 하는지 토의합니다.'],['약속을 새기다 · 15분','각자의 약속을 모아 한 문장으로 다듬습니다. 한 폭씩 모아 병풍을 완성하고 발표합니다.'],['서당의 약속, 세상으로 · 5분','책갈피에 한 문장을 남기고, 언제 실천할지 짝에게 들려줍니다. “AI가 답해도, 판단은 내가!”를 함께 외칩니다.']],need:'가치 서첩, 이야기 두루마리, 병풍 도안과 받침 또는 접은 A3 용지, 붓펜 또는 사인펜, 풀, 붙임쪽지, 책갈피',product:'모둠 AI 윤리 선언문 병풍과 개인 책갈피',next:'home',nextLabel:'수업 개요로 돌아가기'}
 ];
 const materials={
- firstQuestion:{title:'나의 첫 질문',desc:'책·기사·영상에서 출발해 짝과 함께 AI 윤리 질문을 만드는 배움첩',ext:'pdf',count:1,note:'A4 한 쪽을 학생 수만큼 인쇄하세요. 책·기사·뉴스·영상 등 다양한 자료와 함께 사용할 수 있습니다.'},
+ firstQuestion:{title:'나의 질문',desc:'AI가 사람에게 미치는 영향을 살피고 짝과 함께 ‘우리의 질문’을 만드는 활동지',ext:'pdf',count:1,note:'A4 한 쪽을 학생 수만큼 인쇄하세요. 책·기사·뉴스·영상 등 다양한 자료와 함께 사용할 수 있습니다.'},
  certificate:{title:'이수증 양식',desc:'학교명과 일시, 학생 이름을 바꿔 사용하는 한글 양식',ext:'hwpx',count:1,note:'학교명, 과정명, 운영 일시와 학생 이름을 수정해 사용하세요.'},
  activity:{title:'가치 서첩으로 생각 나누기',desc:'모둠 활동 장면',ext:'gif',count:1,note:'가치를 고른 까닭을 말하고 친구의 생각을 들어 봅니다.'},
  plan:{title:'교수·학습 과정안',desc:'탐구 질문, 활동별 발문과 평가 관점',ext:'hwpx',count:1,note:'한글 문서 첫 쪽입니다. 전체 내용은 HWPX 파일에서 확인하세요. 수업 화면 번호와 세부 시간은 웹 안내의 PPT 기준을 따릅니다.'},
@@ -518,12 +518,13 @@ function pictureAttribute(url) {
  return (Object.hasOwn(packedSlides,url)?'data-packed':'src')+'="'+url+'"';
 }
 
-const src=(k,n=1)=>k==='guide'?'assets/guide-1.jpg?v=12':materials[k].ext==='png'?docs(k):'assets/'+(materials[k].ext==='hwpx'?k+'1.png':k+'-'+(materials[k].count>=10?String(n).padStart(2,'0'):n)+'.jpg');
+const src=(k,n=1)=>k==='guide'?'assets/guide-1.jpg?v=13':materials[k].ext==='png'?docs(k):'assets/'+(materials[k].ext==='hwpx'?k+'1.png':k+'-'+(materials[k].count>=10?String(n).padStart(2,'0'):n)+'.jpg');
 const driveOpen=(k,label=k==='panel'?'드라이브 원본(A4)':'드라이브에서 열기')=>driveFiles[k]?`<a class="drive-open" href="${driveFiles[k]}" rel="noopener noreferrer" target="_blank" aria-label="${k==='film'?'수업 안내 영상':materials[k].title} 드라이브에서 열기 (새 창)">${label}</a>`:'';
 const folder=(k,label='자료 폴더')=>`<a class="btn outline folder" target="_blank" rel="noopener noreferrer" href="${driveFolders[k]}" aria-label="${({question:'질문 탐험',trial:'AI딜레마 서당법정',pledge:'우리의 AI윤리 선언',common:'공통 자료',opening:'1차시',all:'전체 자료'})[k]||''} 구글 드라이브 폴더 열기 (새 창)">${ic('folder',18)}${label}</a>`;
 const kit=c=>`<button type="button" class="btn primary" data-lesson-kit="${['question','trial','pledge'][c.id-1]}" aria-live="polite">${ic('down')}자료 ${c.materials.length}종 받기 <small>ZIP</small></button>`;
-const docs=k=>'docs/'+k+'.'+materials[k].ext+(k==='guide'?'?v=12':'');
-const get=(k,cls='outline',label='다운로드')=>`<a class="btn ${cls}" href="${docs(k)}" download="${k==='firstQuestion'?'AI윤리서당_1차시_인간다움을_묻다':k==='certificate'?'AI윤리교육':k==='guide'?'AI윤리서당':courseInfo[2].materials.includes(k)?'우리의_AI윤리선언':courseInfo[1].materials.includes(k)?'AI딜레마_서당법정':'질문탐험'}_${materials[k].title.replaceAll(' ','_')}${k==='panel'?'_A3':''}.${materials[k].ext}" aria-label="${materials[k].title}${k==='panel'?' A3':''} 다운로드">${ic('down',17)}${k==='panel'?'A3 받기':label}</a>`;
+const docs=k=>'docs/'+k+'.'+materials[k].ext+(k==='guide'?'?v=13':'');
+const downloadName=k=>k==='firstQuestion'?'(1차시 활용 활동지 예시)AI윤리서당_인간다움을_묻다_나의 질문.pdf':k==='guide'?'학생AI윤리교육_학교활용안내서_v2.pdf':`${k==='certificate'?'AI윤리교육':courseInfo[2].materials.includes(k)?'우리의_AI윤리선언':courseInfo[1].materials.includes(k)?'AI딜레마_서당법정':'질문탐험'}_${materials[k].title.replaceAll(' ','_')}${k==='panel'?'_A3':''}.${materials[k].ext}`;
+const get=(k,cls='outline',label='다운로드')=>`<a class="btn ${cls}" href="${docs(k)}" download="${downloadName(k)}" aria-label="${materials[k].title}${k==='panel'?' A3':''} 다운로드">${ic('down',17)}${k==='panel'?'A3 받기':label}</a>`;
 const peek=(k,n,txt,c='chip')=>`<button class="${c}" data-preview="${k}" data-page="${n}" type="button">${txt}</button>`;
 const main=$('#main'), modal=$('#viewer');
 let state='',group=5,pupils=24,welcomed=false;
@@ -610,7 +611,7 @@ function outline(i){
  <ol class="timeline">${x.list.map(([title,minutes,t])=>`<li><h3>${title} <small class="flow-time">${minutes}분</small></h3><p>${t}</p></li>`).join('')}</ol>
  <p class="follow-up"><strong>다음 차시로 이어 가기</strong>‘우리의 질문’을 모아 두었다가 질문 탐험이나 AI딜레마 서당법정을 시작할 때 “판단하기 전에 무엇을 더 알아봐야 할까?”라고 물어보세요.</p></section>
  <aside class="side"><h3>학교에서 준비할 것</h3><p>${x.need}</p><h3>활동 산출물</h3><p>${x.product}</p>
- <div class="opening-sheet"><h3>배움첩 · 나의 첫 질문</h3><p>학생용 활동지 · A4 1쪽</p>${worksheetActions()}</div>
+ <div class="opening-sheet"><h3>활동지 예시 · 나의 질문</h3><p>학생용 배움첩 · A4 1쪽</p>${worksheetActions()}</div>
  <div class="actions">${filmButton('수업 안내 영상 보기','outline')}${peek('guide',1,ic('file')+'학교 활용 안내서','btn outline')}</div></aside></div>
  <div class="wrap endlinks">${link('courses','btn outline','전체 차시 보기')}${i===0?link('question','btn primary','2~3차시(가) 질문 탐험')+link('trial','btn primary','2~3차시(나) AI딜레마 서당법정'):link(x.next,'btn primary',x.nextLabel)}</div></div>`;
 }
@@ -654,9 +655,9 @@ function library(){
  ${lessons.map((x,i)=>{
  if(idx!==-1&&idx!==i)return '';
  if(i===0)return `<section class="opening-row" aria-labelledby="first-question-title">
- <div class="sheet-info">${peek('firstQuestion',1,`<img src="${src('firstQuestion')}" alt="나의 첫 질문 활동지 미리보기" width="85" height="120" loading="lazy">`,'sheet-thumb')}
+ <div class="sheet-info">${peek('firstQuestion',1,`<img src="${src('firstQuestion')}" alt="나의 질문 활동지 미리보기" width="85" height="120" loading="lazy">`,'sheet-thumb')}
  <div><div class="eyebrow">${chapters[i]} · ${x.num} · ${x.title}</div>
- <h3 id="first-question-title">배움첩 · ${materials.firstQuestion.title}</h3><p>${materials.firstQuestion.desc}</p>
+ <h3 id="first-question-title">활동지 예시 · ${materials.firstQuestion.title}</h3><p>${materials.firstQuestion.desc}</p>
  <small>PDF · A4 1쪽</small></div></div>
  <div class="sheet-links">${worksheetActions()}${link('opening','textlink','1차시 수업 흐름 보기 '+ic('next',16))}</div>
  </section>`+(idx===0?filmLibrary():'');
